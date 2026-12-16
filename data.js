@@ -7,6 +7,7 @@ const publications = [
         links: [
             { text: "paper", url: "https://arxiv.org/abs/2505.16178" },
             { text: "poster", url: "https://drive.google.com/drive/folders/1RRe-_kMuc_6z7bRrSmIv78FWGOlz-X09?usp=sharing" }
+            { text: "community", url:"https://huggingface.co/papers/2505.16178" }
         ]
     },
     {
