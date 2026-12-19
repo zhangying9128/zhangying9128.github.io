@@ -26,6 +26,33 @@
 
 <!-- Custom Styles for Button Links and Timeline -->
 <style>
+.publications-list li[hidden] { display: none !important; }
+.publications-toggle {
+    display: block;
+    margin: 4px auto 16px;
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background: white;
+    color: #333;
+    font: inherit;
+    cursor: pointer;
+}
+.publications-toggle:hover, .publications-toggle:focus { background: #f4f5f6; }
+.publications-toggle::after {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 0 3px 10px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+.publications-toggle[aria-expanded="true"]::after {
+    transform: translateY(3px) rotate(225deg);
+}
+
 /* Button styles for publication links - inline with white border and black text */
 .publication-links {
     display: inline;
@@ -427,7 +454,36 @@ function populatePublications() {
         olElement.appendChild(liElement);
     });
     
+    const visibleCount = 6;
+    olElement.id = 'newest-publications';
     publicationsList.appendChild(olElement);
+    const extraItems = Array.from(olElement.children).slice(visibleCount);
+    if (!extraItems.length) return;
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'publications-toggle';
+    toggle.setAttribute('aria-controls', olElement.id);
+    publicationsList.appendChild(toggle);
+
+    function setExpanded(expanded) {
+        extraItems.forEach(item => { item.hidden = !expanded; });
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.textContent = expanded ? 'Show less' : `Show all`;
+    }
+
+    setExpanded(false);
+    toggle.addEventListener('click', () => {
+        const expanding = toggle.getAttribute('aria-expanded') === 'false';
+        setExpanded(expanding);
+        if (expanding) {
+            extraItems[0].tabIndex = -1;
+            extraItems[0].focus({ preventScroll: true });
+        } else {
+            toggle.focus();
+            toggle.scrollIntoView({ block: 'nearest' });
+        }
+    });
 }
 
 // Populate compact timeline
