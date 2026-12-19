@@ -5,8 +5,10 @@ const publications = [
         authors: "Ying Zhang*, Benjamin Heinzerling, Dongyuan Li, Kentaro Inui",
         venue: "The 20th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2027)",
         links: [
-            { text: "paper", url: "https://arxiv.org/abs/2505.16178" },
-            { text: "poster", url: "https://drive.google.com/drive/folders/1RRe-_kMuc_6z7bRrSmIv78FWGOlz-X09?usp=sharing" }
+            { text: "arxiv", url: "https://arxiv.org/abs/2505.16178" },
+            { text: "alphaxiv", url:"https://www.alphaxiv.org/abs/2505.16178" },
+            { text: "hf community", url:"https://huggingface.co/papers/2505.16178" },
+            { text: "poster", url: "https://drive.google.com/file/d/1Nd-hsHQctVZrj7jst9EOwUSxy7-Qu1fa/view?usp=sharing" }
         ]
     },
     {
